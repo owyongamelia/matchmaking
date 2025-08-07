@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeartSync Matchmaking - Find Your Perfect Match</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #8e44ad;
+      --primary-dark: #6c3483;
+      --secondary: #e74c3c;
+      --accent: #f39c12;
+      --light: #f9f9f9;
+      --dark: #2c3e50;
+      --success: #27ae60;
+      --gray: #7f8c8d;
+      --light-gray: #ecf0f1;
+      --transition: all 0.3s ease;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-hover: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #fff;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    
+    a {
+      text-decoration: none;
+      color: var(--secondary);
+      transition: var(--transition);
+    }
+    
+    a:hover {
+      color: var(--primary);
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #c0392b 100%);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+    
+    /* Header Styles */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--dark);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    
+    .logo span {
+      color: var(--secondary);
+    }
+    
+    .logo i {
+      margin-right: 10px;
+      color: var(--secondary);
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+    
+    nav ul li a {
+      color: var(--dark);
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 5px;
+    }
+    
+    nav ul li a:hover {
+      color: var(--primary);
+    }
+    
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: var(--transition);
+    }
+    
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(142, 68, 173, 0.8), rgba(231, 76, 60, 0.7)), url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') no-repeat center center/cover;
+      color: white;
+      padding: 150px 0 100px;
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-size: 3.8rem;
+      margin-bottom: 20px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      opacity: 0.95;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    /* Stats Section */
+    .stats {
+      background-color: white;
+      padding: 60px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    
+    .stats-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    
+    .stat-item {
+      text-align: center;
+      flex: 1;
+      min-width: 200px;
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      font-size: 1.1rem;
+      color: var(--gray);
+    }
+    
+    .stat-subtext {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      display: block;
+      margin-top: 5px;
+    }
+    
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .section-header h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+    
+    .section-header p {
+      max-width: 700px;
+      margin: 20px auto 0;
+      font-size: 1.1rem;
+      color: var(--gray);
+    }
+    
+    /* About Section */
+    .about-content {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+    }
+    
+    .about-text {
+      flex: 1;
+    }
+    
+    .about-text h3 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+    
+    .about-image {
+      flex: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: var(--transition);
+    }
+    
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+    
+    /* Success Stories Section */
+    .success-stories {
+      background-color: var(--light);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stories-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    
+    .story-card {
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      max-width: 350px;
+      transition: var(--transition);
+      position: relative;
+    }
+    
+    .story-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .story-image {
+      height: 250px;
+      overflow: hidden;
+    }
+    
+    .story-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    
+    .story-card:hover .story-image img {
+      transform: scale(1.1);
+    }
+    
+    .story-content {
+      padding: 30px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .story-content h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    
+    .story-content p {
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--gray);
+    }
+    
+    .couple-names {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 1.1rem;
+    }
+    
+    /* How It Works Section */
+    .process {
+      background-color: white;
+    }
+    
+    .process-steps {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .step {
+      background-color: var(--light);
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      flex: 1;
+      min-width: 250px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .step:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .step-number {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    
+    .step-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 30px;
+    }
+    
+    .step h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    
+    /* Enquiry Section */
+    .enquiry {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+    }
+    
+    .enquiry-container {
+      display: flex;
+      gap: 50px;
+    }
+    
+    .enquiry-form {
+      flex: 1;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: white;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      transition: var(--transition);
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.3);
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+    
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1em;
+    }
+    
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    /* Form Submission Messages */
+    .form-message {
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    
+    .form-message.success {
+      background-color: rgba(39, 174, 96, 0.2);
+      color: #fff;
+      border: 1px solid rgba(39, 174, 96, 0.5);
+    }
+    
+    .form-message.error {
+      background-color: rgba(231, 76, 60, 0.2);
+      color: #fff;
+      border: 1px solid rgba(231, 76, 60, 0.5);
+    }
+    
+    /* FAQ Section */
+    .faq {
+      background-color: var(--light);
+    }
+    
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .faq-item {
+      background-color: white;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    
+    .faq-question {
+      padding: 20px 60px 20px 25px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    
+    .faq-question::after {
+      content: '\f078';
+      font-family: 'Font Awesome 5 Free';
+      font-weight: 900;
+      position: absolute;
+      right: 25px;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: var(--transition);
+    }
+    
+    .faq-item.active .faq-question::after {
+      transform: translateY(-50%) rotate(180deg);
+    }
+    
+    .faq-answer {
+      padding: 0 25px;
+      max-height: 0;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    
+    .faq-item.active .faq-answer {
+      padding: 0 25px 20px;
+      max-height: 500px;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--dark) 0%, #1a252f 100%);
+      color: white;
+      padding: 60px 0 30px;
+    }
+    
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-column {
+      flex: 1;
+      min-width: 250px;
+    }
+    
+    .footer-column h3 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: var(--accent);
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: rgba(255,255,255,0.8);
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: var(--accent);
+      padding-left: 5px;
+    }
+    
+    .contact-info {
+      list-style: none;
+    }
+    
+    .contact-info li {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+    }
+    
+    .contact-info i {
+      margin-right: 12px;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: var(--transition);
+    }
+    
+    .social-links a:hover {
+      background-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .about-content,
+      .enquiry-container {
+        flex-direction: column;
+      }
+      
+      .story-card {
+        max-width: 100%;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+      
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      
+      .stat-item {
+        min-width: 45%;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .stat-item {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <i class="fas fa-heart"></i>
+        Heart<span>Sync</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#stories">Success Stories</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#enquiry">Get Started</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Find Your Perfect Match</h1>
+      <p>HeartSync is a premium matchmaking service dedicated to helping you find meaningful connections through personalized compatibility matching.</p>
+      <div class="hero-buttons">
+        <a href="#enquiry" class="btn btn-primary">Find Your Match</a>
+        <a href="#process" class="btn btn-outline">How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="container stats-container">
+      <div class="stat-item">
+        <div class="stat-number">92%</div>
+        <div class="stat-label">Success Rate</div>
+        <div class="stat-subtext">of clients find meaningful connections</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1,500+</div>
+        <div class="stat-label">Matches Made</div>
+        <div class="stat-subtext">and counting</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">85%</div>
+        <div class="stat-label">Long-Term Relationships</div>
+        <div class="stat-subtext">from our introductions</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Years Experience</div>
+        <div class="stat-subtext">in professional matchmaking</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="section-header">
+        <h2>About Us</h2>
+        <p>HeartSync is dedicated to creating meaningful connections through personalized matchmaking</p>
+      </div>
+      <div class="about-content">
+        <div class="about-text">
+          <h3>Our Approach</h3>
+          <p>At HeartSync, we believe that finding the right partner should be a thoughtful, personalized experience. Our matchmaking service combines modern psychology with traditional values to create meaningful connections that last.</p>
+          <p>Our team of relationship experts takes the time to understand your values, lifestyle, and relationship goals. We go beyond algorithms to create matches based on true compatibility.</p>
+          <p>With a focus on quality over quantity, we carefully select potential partners who share your core values and relationship aspirations, ensuring a higher chance of long-term compatibility.</p>
+          <a href="#enquiry" class="btn btn-primary" style="margin-top: 20px;">Begin Your Journey</a>
+        </div>
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Happy Couple">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Stories Section -->
+  <section id="stories" class="success-stories">
+    <div class="container">
+      <div class="section-header">
+        <h2>Success Stories</h2>
+        <p>Real couples who found love through HeartSync</p>
+      </div>
+      
+      <div class="stories-container">
+        <!-- Story 1 -->
+        <div class="story-card">
+          <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Happy Couple">
+          </div>
+          <div class="story-content">
+            <h3>A Perfect Match</h3>
+            <p>"HeartSync understood exactly what I was looking for. They introduced me to Sarah, and we connected instantly. We're now planning our wedding for next summer!"</p>
+            <div class="couple-names">David & Sarah</div>
+          </div>
+        </div>
+        
+        <!-- Story 2 -->
+        <div class="story-card">
+          <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Happy Couple">
+          </div>
+          <div class="story-content">
+            <h3>Beyond Expectations</h3>
+            <p>"After years of unsuccessful dating apps, I decided to try HeartSync. They matched me with someone who shares my values and interests. We've been together for two wonderful years."</p>
+            <div class="couple-names">Michael & Emily</div>
+          </div>
+        </div>
+        
+        <!-- Story 3 -->
+        <div class="story-card">
+          <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Happy Couple">
+          </div>
+          <div class="story-content">
+            <h3>True Compatibility</h3>
+            <p>"The personalized approach made all the difference. HeartSync took the time to understand both of us, resulting in a perfect match. We couldn't be happier!"</p>
+            <div class="couple-names">James & Sophia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="process" class="process">
+    <div class="container">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Our personalized matchmaking process in four simple steps</p>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h3>Initial Consultation</h3>
+          <p>We begin with an in-depth conversation to understand your personality, values, and relationship goals.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <h3>Personalized Search</h3>
+          <p>Our matchmakers search our exclusive database to find compatible partners who meet your criteria.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Curated Introductions</h3>
+          <p>We arrange thoughtful introductions in comfortable settings, taking care of all the details.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-icon">
+            <i class="fas fa-hand-holding-heart"></i>
+          </div>
+          <h3>Ongoing Support</h3>
+          <p>We provide feedback and guidance throughout your journey to help build meaningful connections.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquiry Section -->
+  <section id="enquiry" class="enquiry">
+    <div class="container">
+      <div class="section-header">
+        <h2>Begin Your Journey</h2>
+        <p>Take the first step toward finding your perfect match</p>
+      </div>
+      <div class="enquiry-container">
+        <div class="enquiry-form">
+          <div id="form-message" class="form-message"></div>
+          <form id="contact-form" action="https://formspree.io/f/xqalygdp" method="POST">
+            <div class="form-group">
+              <label for="name">Name:</label>
+              <input type="text" id="name" name="name" required placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email:</label>
+              <input type="email" id="email" name="email" required placeholder="Your email address">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone:</label>
+              <input type="tel" id="phone" name="phone" placeholder="Your phone number">
+            </div>
+            <div class="form-group">
+              <label for="age">Age:</label>
+              <input type="number" id="age" name="age" min="18" max="99" placeholder="Your age">
+            </div>
+            <div class="form-group">
+              <label for="service">Service Interest:</label>
+              <select id="service" name="service">
+                <option value="">Select an option</option>
+                <option value="premium">Premium Matchmaking</option>
+                <option value="elite">Elite Membership</option>
+                <option value="consultation">Initial Consultation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Tell us about yourself and what you're looking for:</label>
+              <textarea id="message" name="message" required placeholder="Your interests, values, and relationship goals"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Application</button>
+          </form>
+        </div>
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-phone"></i>
+              <span>+1 (555) 123-4567</span>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>info@heartsync.com</span>
+            </li>
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>New York • Los Angeles • Chicago</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span>Monday-Friday: 9am-7pm</span>
+            </li>
+          </ul>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Common questions about our matchmaking services</p>
+      </div>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">How is HeartSync different from dating apps?</div>
+          <div class="faq-answer">
+            <p>Unlike dating apps that rely on algorithms and swiping, HeartSync provides personalized, human matchmaking. Our experts take the time to understand you and make thoughtful matches based on deep compatibility factors beyond surface-level attraction.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Who are your matchmakers?</div>
+          <div class="faq-answer">
+            <p>Our matchmakers are experienced relationship experts with backgrounds in psychology, counseling, and relationship coaching. They undergo extensive training and have a proven track record of creating successful matches.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">How long does the process take?</div>
+          <div class="faq-answer">
+            <p>The timeline varies based on your preferences and availability. Most clients receive their first introduction within 2-4 weeks of joining. We work at your pace and focus on quality matches rather than quantity.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is my information kept confidential?</div>
+          <div class="faq-answer">
+            <p>Absolutely. We take privacy very seriously. Your personal information is never shared without your explicit consent. We maintain strict confidentiality protocols to protect all our clients.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">What happens after I'm matched?</div>
+          <div class="faq-answer">
+            <p>After each introduction, we follow up with both parties to get feedback. This helps us refine future matches and provides valuable insights. We're here to support you throughout your dating journey.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Do you offer coaching or dating advice?</div>
+          <div class="faq-answer">
+            <p>Yes, we offer optional relationship coaching sessions to help you present your best self and navigate the dating process. Our experts provide personalized advice to enhance your dating experience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-column">
+          <div class="logo" style="margin-bottom: 20px;">
+            <i class="fas fa-heart"></i>
+            Heart<span>Sync</span>
+          </div>
+          <p style="opacity: 0.8; margin-bottom: 20px;">Creating meaningful connections through personalized matchmaking since 2010.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#stories">Success Stories</a></li>
+            <li><a href="#process">How It Works</a></li>
+            <li><a href="#enquiry">Get Started</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <li><a href="#">Premium Matchmaking</a></li>
+            <li><a href="#">Elite Membership</a></li>
+            <li><a href="#">Relationship Coaching</a></li>
+            <li><a href="#">Date Concierge</a></li>
+            <li><a href="#">Corporate Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-phone"></i>
+              <span>+1 (555) 123-4567</span>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>info@heartsync.com</span>
+            </li>
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>New York • Los Angeles • Chicago</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 HeartSync Matchmaking. All Rights Reserved. | Privacy Policy | Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const faqItem = question.parentElement;
+        faqItem.classList.toggle('active');
+      });
+    });
+    
+    // Smooth Scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+    
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.style.padding = '10px 0';
+        header.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+      } else {
+        header.style.padding = '16px 0';
+        header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+      }
+    });
+
+    // Form submission with Formspree
+    const form = document.getElementById('contact-form');
+    const formMessage = document.getElementById('form-message');
+    
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Show loading state
+      const submitButton = form.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      
+      // Get form data
+      const formData = new FormData(form);
+      
+      // Send form data to Formspree
+      fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+      .then(response => {
+        if (response.ok) {
+          // Success message
+          formMessage.textContent = 'Thank you! Your application has been submitted successfully. We will contact you soon.';
+          formMessage.className = 'form-message success';
+          formMessage.style.display = 'block';
+          
+          // Reset form
+          form.reset();
+        } else {
+          // Error message
+          formMessage.textContent = 'There was a problem sending your application. Please try again.';
+          formMessage.className = 'form-message error';
+          formMessage.style.display = 'block';
+        }
+      })
+      .catch(error => {
+        // Error message
+        formMessage.textContent = 'There was a problem sending your application. Please try again.';
+        formMessage.className = 'form-message error';
+        formMessage.style.display = 'block';
+      })
+      .finally(() => {
+        // Reset button state
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Submit Application';
+        
+        // Hide message after 5 seconds
+        setTimeout(() => {
+          formMessage.style.display = 'none';
+        }, 5000);
+      });
+    });
+  </script>
+</body>
+</html>
